@@ -9,7 +9,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-border bg-card/60 backdrop-blur-xl">
+    <footer className="band relative z-10 border-t border-border">
       <div className="container-custom">
         <div className="py-12">
           <div className="grid md:grid-cols-3 gap-8 items-center">
