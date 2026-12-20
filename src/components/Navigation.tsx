@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -46,11 +46,28 @@ const Navigation = () => {
     setIsMenuOpen(false);
   };
 
+  const [isLight, setIsLight] = useState(() => {
+    try { return localStorage.getItem("theme") === "light"; } catch { return false; }
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", isLight);
+    try { localStorage.setItem("theme", isLight ? "light" : "dark"); } catch { /* ignore */ }
+  }, [isLight]);
+  const ThemeButton = (
+    <button
+      onClick={() => setIsLight(!isLight)}
+      aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+      className="p-2 rounded-full border border-border text-foreground hover:text-primary transition-colors"
+    >
+      {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+    </button>
+  );
+
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         isScrolled 
-          ? "bg-background/85 backdrop-blur-xl border-b border-primary/10 shadow-[0_4px_30px_hsl(42_90%_55%/0.06)]" 
+          ? "bg-background/85 backdrop-blur-xl border-b border-primary/10 shadow-[0_4px_30px_hsl(337_86%_47%/0.06)]" 
           : "bg-transparent"
       }`}
     >
@@ -79,6 +96,7 @@ const Navigation = () => {
                 {item.name}
               </button>
             ))}
+            {ThemeButton}
             <Button 
               onClick={() => scrollToSection("#contact")}
               className="btn-glow bg-primary/10 border border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground text-sm"
@@ -87,8 +105,10 @@ const Navigation = () => {
             </Button>
           </div>
 
+          <div className="md:hidden flex items-center gap-2">
+          {ThemeButton}
           <button
-            className="md:hidden p-2"
+            className="p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -97,6 +117,7 @@ const Navigation = () => {
               <Menu className="h-6 w-6 text-foreground" />
             )}
           </button>
+          </div>
         </div>
 
         {isMenuOpen && (

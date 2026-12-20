@@ -6,16 +6,6 @@ import { ExternalLink, TrendingUp, Users, Clock, Target } from "lucide-react";
 const Portfolio = () => {
   const projects = [
     {
-      title: "AI Agent Appointment Setter with Retell Integration",
-      description: "Built an intelligent n8n workflow that uses AI agents to automatically notify customers about appointments via Retell voice technology.",
-      tags: ["n8n", "Retell", "AI Agent"],
-      results: [
-        { icon: Target, label: "90% appointment confirmation rate", color: "text-success" },
-        { icon: TrendingUp, label: "Reduced no-shows by 60%", color: "text-primary" },
-      ],
-      gradient: "from-primary/20 to-accent/20",
-    },
-    {
       title: "Lead Generation & Email Scraping to Google Sheets",
       description: "Created an automated n8n workflow that scrapes email leads from various sources and organizes them into structured Google Sheets for sales teams.",
       tags: ["n8n", "Google Sheets", "Lead Generation"],

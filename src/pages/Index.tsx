@@ -8,15 +8,10 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ToolsCarousel from "@/components/ToolsCarousel";
-import ParticleBackground from "@/components/ParticleBackground";
-import { useCustomCursor } from "@/hooks/use-custom-cursor";
 
 const Index = () => {
-  useCustomCursor();
-
   return (
     <div className="min-h-screen bg-background relative">
-      <ParticleBackground />
       <Navigation />
       <main className="relative z-10">
         <Hero />
