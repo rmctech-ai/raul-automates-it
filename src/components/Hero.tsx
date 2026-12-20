@@ -72,8 +72,8 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
           >
-            I'm <span className="text-primary font-semibold">Raul M. Cachola</span> — a Virtual Assistant & 
-            Automation Specialist helping businesses streamline workflows, generate leads, 
+            I'm <span className="text-primary font-semibold">Raul M. Cachola</span> — an AI Automation Specialist and AWS Certified
+            Cloud Practitioner helping businesses streamline workflows, generate leads,
             and scale efficiently.
           </motion.p>
 

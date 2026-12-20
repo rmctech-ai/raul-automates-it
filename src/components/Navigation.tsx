@@ -47,11 +47,11 @@ const Navigation = () => {
   };
 
   const [isLight, setIsLight] = useState(() => {
-    try { return localStorage.getItem("theme") !== "dark"; } catch { return false; }
+    try { return localStorage.getItem("site-theme") !== "dark"; } catch { return false; }
   });
   useEffect(() => {
     document.documentElement.classList.toggle("light", isLight);
-    try { localStorage.setItem("theme", isLight ? "light" : "dark"); } catch { /* ignore */ }
+    try { localStorage.setItem("site-theme", isLight ? "light" : "dark"); } catch { /* ignore */ }
   }, [isLight]);
   const ThemeButton = (
     <button
