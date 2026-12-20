@@ -3,12 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Zap, Workflow, Settings, TrendingUp, Mail, Users, Clock, CheckCircle2, Bot, Video, Globe, Star, Sparkles } from "lucide-react";
 
-// Import workflow diagram images
-import zapierTypeformFlow from "@/assets/projects/zapier-typeform-flow.png";
-import makeConvertkitFlow from "@/assets/projects/make-convertkit-flow.png";
-import n8nGhlLeadFlow from "@/assets/projects/n8n-ghl-lead-flow.png";
-import ghlN8nCampaignFlow from "@/assets/projects/ghl-n8n-campaign-flow.png";
-import n8nSmsIntegrationFlow from "@/assets/projects/n8n-sms-integration-flow.png";
+
 
 // Import workflow screenshots
 import n8nEcommerceChat from "@/assets/projects/n8n-ecommerce-chat.png";
@@ -52,19 +47,6 @@ const RealWorldProjects = () => {
   const projects: Project[] = [
     // Featured n8n Projects
     {
-      title: "AI Agent Appointment Setter with Retell Integration",
-      description: "Built an intelligent n8n workflow that uses AI agents to automatically notify customers about appointments via Retell voice technology, confirming bookings and reducing no-shows.",
-      image: "",
-      tags: ["n8n", "Retell", "AI Agent", "Voice"],
-      impact: [
-        "90% appointment confirmation rate",
-        "Reduced no-shows by 60%"
-      ],
-      platform: "n8n",
-      branded: true,
-      featured: true
-    },
-    {
       title: "Lead Generation & Email Scraping to Google Sheets",
       description: "Created an automated n8n workflow that scrapes email leads from various sources and organizes them into structured Google Sheets for sales teams.",
       image: "",
@@ -74,47 +56,9 @@ const RealWorldProjects = () => {
         "95% data accuracy"
       ],
       platform: "n8n",
-      branded: true,
-      featured: true
+      branded: true
     },
     // GoHighLevel Projects
-    {
-      title: "GoHighLevel CRM Campaign Setup",
-      description: "Designed and implemented a sophisticated CRM campaign system that tracks visitor behavior across multiple touchpoints, automatically segments leads, and triggers personalized email sequences based on engagement patterns.",
-      image: ghlN8nCampaignFlow,
-      tags: ["GoHighLevel", "n8n", "Campaign Management", "Email Automation"],
-      impact: [
-        "Automated follow-ups for leads who visited product pages",
-        "Tracked email engagement and adjusted campaigns in real-time",
-        "Increased email open rates by 60%"
-      ],
-      platform: "gohighlevel",
-      featured: true
-    },
-    {
-      title: "Two-Way SMS & API Integration",
-      description: "Developed a robust two-way SMS communication system integrating Telekom's API with GoHighLevel through n8n. The system enables automated SMS conversations, lead qualification, and seamless CRM updates based on customer responses.",
-      image: n8nSmsIntegrationFlow,
-      tags: ["GoHighLevel", "n8n", "SMS", "Telekom API", "Two-Way Communication"],
-      impact: [
-        "Enabled real-time SMS conversations with leads",
-        "Automated lead scoring based on SMS responses",
-        "Reduced manual data entry by 90%"
-      ],
-      platform: "gohighlevel"
-    },
-    {
-      title: "Lead Capture via n8n + GHL",
-      description: "Built an automated lead capture system that tracks website visitor behavior, sends targeted freebies based on pages visited, and syncs all contact information with GoHighLevel CRM for comprehensive lead nurturing.",
-      image: n8nGhlLeadFlow,
-      tags: ["n8n", "GoHighLevel", "Lead Generation", "Behavioral Tracking"],
-      impact: [
-        "Captured and synced 500+ leads per week automatically",
-        "Personalized offers based on visitor behavior increased conversions by 55%",
-        "Streamlined lead data flow between systems"
-      ],
-      platform: "gohighlevel"
-    },
     {
       title: "RepStack CRM Pipeline Management",
       description: "Sophisticated opportunity tracking system managing the complete sales lifecycle from lead to close. Features intelligent stage management, automated task routing, and real-time pipeline analytics.",
@@ -125,7 +69,8 @@ const RealWorldProjects = () => {
         "Automated task assignment reducing manual overhead by 60%",
         "Real-time visibility into $0.00 to high-value opportunities"
       ],
-      platform: "gohighlevel"
+      platform: "gohighlevel",
+      featured: true
     },
     {
       title: "Hybrid Mastermind Challenge Workflow",
@@ -154,19 +99,6 @@ const RealWorldProjects = () => {
 
     // Zapier Projects
     {
-      title: "Form Submission Workflow",
-      description: "Created an intelligent form automation that captures Typeform responses, enriches lead data through multiple touchpoints, updates Google Sheets for team visibility, and automatically creates detailed contact records in HubSpot CRM with lead scoring.",
-      image: zapierTypeformFlow,
-      tags: ["Zapier", "Typeform", "Google Sheets", "HubSpot", "Lead Scoring"],
-      impact: [
-        "Automated complete onboarding workflow from form to CRM",
-        "Synced form responses across 3 platforms in real-time",
-        "Eliminated 15 hours of manual data entry per week"
-      ],
-      platform: "zapier",
-      featured: true
-    },
-    {
       title: "Content Repurposing Engine",
       description: "AI-powered workflow that transforms meeting transcriptions into multiple content formats. Uses path conditions to intelligently route content, create transcriptions, and generate blog-ready assets.",
       image: zapierContent,
@@ -176,7 +108,8 @@ const RealWorldProjects = () => {
         "Path conditions ensuring quality control before publishing",
         "Time savings of 8+ hours per content piece"
       ],
-      platform: "zapier"
+      platform: "zapier",
+      featured: true
     },
     {
       title: "Lead Action Automation System",
@@ -217,18 +150,6 @@ const RealWorldProjects = () => {
 
     // Make Projects
     {
-      title: "ConvertKit Audience Tracking",
-      description: "Engineered a comprehensive marketing automation that tracks email subscriber behavior through ConvertKit tags, monitors video engagement via Wistia analytics, and updates lead scores in HubSpot CRM based on multi-channel engagement patterns.",
-      image: makeConvertkitFlow,
-      tags: ["Make", "ConvertKit", "Wistia", "HubSpot", "Behavioral Analytics"],
-      impact: [
-        "Tracked audience engagement across email and video platforms",
-        "Automated lead scoring based on content consumption patterns",
-        "Identified high-intent leads 3x faster"
-      ],
-      platform: "make"
-    },
-    {
       title: "Form Leads With Smart Budget Routing",
       description: "Intelligent form processing system using OpenAI for lead qualification and budget analysis. Automatically categorizes leads, updates Google Sheets, and triggers appropriate Slack notifications.",
       image: makeFormLeads,
@@ -264,7 +185,8 @@ const RealWorldProjects = () => {
         "Automated bulk order processing with 25% discount logic",
         "Reduced customer service workload by 70%"
       ],
-      platform: "n8n"
+      platform: "n8n",
+      featured: true
     },
     {
       title: "Telecom Webhook Integration",
@@ -276,7 +198,8 @@ const RealWorldProjects = () => {
         "Achieved 99.9% uptime for critical integrations",
         "Reduced contact sync delays to under 3 seconds"
       ],
-      platform: "n8n"
+      platform: "n8n",
+      featured: true
     },
     {
       title: "Multi-Platform Form Sync",
@@ -300,7 +223,8 @@ const RealWorldProjects = () => {
         "AI-powered insights processing 100+ data points per decision",
         "Telegram integration for instant actionable alerts"
       ],
-      platform: "n8n"
+      platform: "n8n",
+      featured: true
     },
 
     // CMS & CRM Tools
@@ -314,7 +238,8 @@ const RealWorldProjects = () => {
         "Intelligent lead scoring identifying high-value prospects 4x faster",
         "Seamless multi-platform sync ensuring 100% data accuracy"
       ],
-      platform: "cms_crm"
+      platform: "cms_crm",
+      featured: true
     },
     {
       title: "WordPress + WooCommerce Automation Suite",
