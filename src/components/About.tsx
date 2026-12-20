@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Server, Settings, Globe, Mail, Zap, Users } from "lucide-react";
+import { Server, Settings, Globe, Cloud as Mail, Zap, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import profilePhoto from "@/assets/profile-photo.png";
 
@@ -8,7 +8,7 @@ const About = () => {
     { icon: Server, label: "DNS Configuration", color: "text-primary" },
     { icon: Settings, label: "Linux Server Support", color: "text-accent" },
     { icon: Globe, label: "WordPress & CMS", color: "text-primary" },
-    { icon: Mail, label: "Email Setup", color: "text-accent" },
+    { icon: Mail, label: "AWS Cloud", color: "text-accent" },
     { icon: Zap, label: "Process Automation", color: "text-primary" },
     { icon: Users, label: "CRM Management", color: "text-accent" },
   ];
@@ -26,11 +26,11 @@ const About = () => {
           >
             <div className="flex justify-center lg:justify-start mb-8">
               <div className="relative group">
-                <div className="absolute -inset-2 rounded-full bg-[#F59E0B]/40 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative w-48 h-48 rounded-full overflow-hidden bg-white ring-4 ring-[#F59E0B] shadow-[0_0_45px_-5px_#F59E0B]">
+                <div className="absolute -inset-2 rounded-full bg-primary/40 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative w-48 h-48 rounded-full overflow-hidden bg-white ring-4 ring-primary shadow-[0_0_45px_-5px_hsl(var(--primary))]">
                   <img
                     src={profilePhoto}
-                    alt="Raul M. Cachola - Virtual Assistant & Automation Specialist"
+                    alt="Raul M. Cachola - AWS Certified Cloud Practitioner and AI Automation Specialist"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -45,19 +45,21 @@ const About = () => {
 
             <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                I'm <span className="text-foreground font-semibold">Raul M. Cachola</span>, a Virtual Assistant and 
-                Automation Specialist with a background in customer service, technical website support, 
-                and business process automation.
+                I'm <span className="text-foreground font-semibold">Raul M. Cachola</span>, an{" "}
+                <span className="text-primary font-medium">AWS Certified Cloud Practitioner</span> and{" "}
+                <span className="text-primary font-medium">AWS re/Start graduate</span>, and an AI Automation
+                Specialist with a background in technical website support and business process automation.
               </p>
               <p>
-                I previously worked as a <span className="text-primary font-medium">Technical Website Advisor at HostGator</span> where 
+                I previously worked as a <span className="text-primary font-medium">Technical Website Advisor at Concentrix</span>, supporting HostGator customers, where 
                 I gained deep experience in DNS configuration, Linux server support, WordPress troubleshooting, 
                 hosting management, and email setup across various platforms.
               </p>
               <p>
-                Today, I specialize in helping businesses automate processes using tools like{" "}
-                <span className="text-accent font-medium">n8n, Zapier, and GoHighLevel</span>. My mission is to save 
-                clients time, reduce manual work, and create systems that deliver measurable results.
+                Since 2024 I've built automations for clients in the US, UK and Australia using{" "}
+                <span className="text-accent font-medium">n8n, Zapier, Make, GoHighLevel and the Claude API</span>.
+                Through AWS re/Start I added hands-on cloud skills — VPCs, EC2, RDS, Lambda and CloudFormation —
+                and I'm now bringing automation and cloud together.
               </p>
             </div>
           </motion.div>
@@ -92,12 +94,12 @@ const About = () => {
 
             <div className="grid grid-cols-2 gap-6 pt-6">
               <div className="text-center space-y-2 p-4 rounded-xl bg-primary/5 border border-primary/10">
-                <div className="text-3xl font-bold gradient-text">3+</div>
-                <div className="text-sm text-muted-foreground">Years at HostGator</div>
+                <div className="text-3xl font-bold gradient-text">AWS</div>
+                <div className="text-sm text-muted-foreground">Certified Cloud Practitioner</div>
               </div>
               <div className="text-center space-y-2 p-4 rounded-xl bg-primary/5 border border-primary/10">
-                <div className="text-3xl font-bold gradient-text">500+</div>
-                <div className="text-sm text-muted-foreground">Issues Resolved</div>
+                <div className="text-3xl font-bold gradient-text">re/Start</div>
+                <div className="text-sm text-muted-foreground">AWS Graduate, 2026</div>
               </div>
             </div>
           </motion.div>

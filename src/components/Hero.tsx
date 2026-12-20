@@ -14,7 +14,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <section id="home" className="band min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Soft gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/30" />
       
@@ -72,8 +72,8 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
           >
-            I'm <span className="text-primary font-semibold">Raul M. Cachola</span> — a Virtual Assistant & 
-            Automation Specialist helping businesses streamline workflows, generate leads, 
+            I'm <span className="text-primary font-semibold">Raul M. Cachola</span> — an AI Automation Specialist and AWS Certified
+            Cloud Practitioner helping businesses streamline workflows, generate leads,
             and scale efficiently.
           </motion.p>
 

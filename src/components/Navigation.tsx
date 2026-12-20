@@ -47,11 +47,11 @@ const Navigation = () => {
   };
 
   const [isLight, setIsLight] = useState(() => {
-    try { return localStorage.getItem("theme") === "light"; } catch { return false; }
+    try { return localStorage.getItem("site-theme") !== "dark"; } catch { return false; }
   });
   useEffect(() => {
     document.documentElement.classList.toggle("light", isLight);
-    try { localStorage.setItem("theme", isLight ? "light" : "dark"); } catch { /* ignore */ }
+    try { localStorage.setItem("site-theme", isLight ? "light" : "dark"); } catch { /* ignore */ }
   }, [isLight]);
   const ThemeButton = (
     <button
@@ -65,7 +65,7 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+      className={`band fixed top-0 w-full z-50 transition-all duration-500 ${
         isScrolled 
           ? "bg-background/85 backdrop-blur-xl border-b border-primary/10 shadow-[0_4px_30px_hsl(337_86%_47%/0.06)]" 
           : "bg-transparent"
