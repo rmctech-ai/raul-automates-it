@@ -299,7 +299,7 @@ const RealWorldProjects = () => {
     },
   ];
 
-  const platformNames = {
+  const platformNames: Record<Project["platform"], string> = {
     gohighlevel: "GoHighLevel",
     zapier: "Zapier",
     make: "Make",
@@ -310,7 +310,7 @@ const RealWorldProjects = () => {
     other: "Project Management"
   };
 
-  const platformIcons = {
+  const platformIcons: Record<Project["platform"], typeof Zap> = {
     gohighlevel: Settings,
     zapier: Zap,
     make: Workflow,
@@ -320,6 +320,11 @@ const RealWorldProjects = () => {
     email: Mail,
     other: Bot
   };
+
+  const usedPlatforms = (Object.keys(platformNames) as Project["platform"][]).filter(
+    (key) => projects.some((p) => p.platform === key)
+  );
+  const sorted = [...projects].sort((x, y) => Number(!!y.featured) - Number(!!x.featured));
 
   return (
     <section id="real-projects" className="section-padding bg-muted/20">
@@ -335,86 +340,35 @@ const RealWorldProjects = () => {
           </p>
         </div>
 
-        {/* Featured Work */}
-        {projects.some(p => p.featured) && (
-          <div className="mb-16">
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <Sparkles className="w-6 h-6 text-primary" />
-              <h3 className="text-3xl font-bold gradient-text">Featured Work</h3>
-              <Sparkles className="w-6 h-6 text-primary" />
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              {projects.filter(p => p.featured).slice(0, 4).map((project, index) => (
-                <ProjectCard key={`feat-${index}`} project={project} index={index} />
-              ))}
-            </div>
-            <div className="relative my-16">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-border" />
-              </div>
-              <div className="relative flex justify-center">
-                <span className="bg-background px-6 py-2 text-sm font-bold tracking-widest uppercase text-primary border border-primary/30 rounded-full">
-                  All Projects
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Platform Tabs */}
+        {/* Single grouped grid with platform filters */}
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 lg:grid-cols-9 mb-12 bg-card/50 backdrop-blur-sm border border-border/50 p-1 gap-1">
-            <TabsTrigger value="all" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground col-span-3 lg:col-span-1">
-              All Projects
+          <TabsList className="flex flex-wrap h-auto justify-center gap-2 mb-10 bg-transparent p-0">
+            <TabsTrigger value="all" className="rounded-full border border-border px-4 py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary">
+              All ({projects.length})
             </TabsTrigger>
-            {Object.entries(platformNames).map(([key, name]) => {
-              const Icon = platformIcons[key as keyof typeof platformIcons];
+            {usedPlatforms.map((key) => {
+              const Icon = platformIcons[key];
+              const count = projects.filter(p => p.platform === key).length;
               return (
-                <TabsTrigger 
-                  key={key} 
+                <TabsTrigger
+                  key={key}
                   value={key}
-                  className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                  className="rounded-full border border-border px-4 py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary"
                 >
                   <Icon className="w-4 h-4 mr-2" />
-                  {name}
+                  {platformNames[key]} ({count})
                 </TabsTrigger>
               );
             })}
           </TabsList>
 
-          {/* All Projects */}
-          <TabsContent value="all" className="space-y-8">
-            {Object.keys(platformNames).map((platform) => {
-              const platformProjects = projects.filter(p => p.platform === platform);
-              const Icon = platformIcons[platform as keyof typeof platformIcons];
-              
-              return (
-                <div key={platform} className="space-y-6">
-                  <div className="flex items-center gap-3 mb-6">
-                    <Icon className="w-6 h-6 text-accent" />
-                    <h3 className="text-2xl font-bold text-foreground">
-                      {platformNames[platform as keyof typeof platformNames]}{platform !== 'other' && ' Projects'}
-                    </h3>
-                  </div>
-                  
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {platformProjects.map((project, index) => (
-                      <ProjectCard key={index} project={project} index={index} />
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </TabsContent>
-
-          {/* Individual Platform Tabs */}
-          {Object.keys(platformNames).map((platform) => (
-            <TabsContent key={platform} value={platform} className="space-y-6">
+          {["all", ...usedPlatforms].map((key) => (
+            <TabsContent key={key} value={key}>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {projects
-                  .filter(p => p.platform === platform)
+                {sorted
+                  .filter(p => key === "all" || p.platform === key)
                   .map((project, index) => (
-                    <ProjectCard key={index} project={project} index={index} />
+                    <ProjectCard key={project.title} project={project} index={index} />
                   ))}
               </div>
             </TabsContent>
@@ -471,6 +425,17 @@ const RealWorldProjects = () => {
 };
 
 // Project Card Component
+const platformLabel: Record<Project["platform"], string> = {
+  gohighlevel: "GoHighLevel",
+  zapier: "Zapier",
+  make: "Make",
+  n8n: "n8n",
+  cms_crm: "CMS & CRM",
+  video: "Video marketing",
+  email: "Email marketing",
+  other: "Project management",
+};
+
 const platformAccent: Record<Project["platform"], string> = {
   gohighlevel: "from-primary/30 to-accent/20",
   zapier: "from-orange-500/30 to-primary/20",
@@ -544,6 +509,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       </div>
 
       <CardHeader>
+        <div className="text-xs font-semibold text-accent">{platformLabel[project.platform]}</div>
         <CardTitle className="text-lg text-foreground leading-snug">{project.title}</CardTitle>
         <div className="flex flex-wrap gap-2 mt-2">
           {project.tags.map((tag, i) => (
